@@ -65,7 +65,7 @@ services:
     description: .
     path: /hourly-support
 contact_title: Kontakt
-contact_description: Berliner Ring 16597877 Wertheim
+contact_description: Godmanchesterring 7A, 97877 Wertheim
 contact_phone: +49 (0) 17647899067
 contact_email: d.mtk@gmx.de
 ---
