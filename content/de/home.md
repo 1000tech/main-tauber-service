@@ -1,9 +1,9 @@
 ---
 type: home
 title: Main-Tauber Service
-hero_title: Willkommen bei Main-Tauber Service!
-hero_description: Unsere Leistungen reichen von Entrümpelungen bis zur
-  Gartenpflege und werden für Privathaushalte, Gewerbebetriebe und
+hero_title: Willkommen bei Dienstleistungen.Main-Tauber-Kreis
+hero_description: Unsere Leistungen richten sich auf Montage von Fertigelemneten
+  und Sanierungsarbeiten, werden für Privathaushalte, Gewerbebetriebe und
   Wohnungseigentümergemeinschaften angeboten.
 hero_cta: Kontaktieren Sie uns für eine unverbindliche Beratung!
 services_title: Unsere Leistungen
