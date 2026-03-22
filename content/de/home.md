@@ -1,6 +1,6 @@
 ---
 type: home
-title: Main-Tauber Service
+title: Dienstleistungen.Main-Tauber-Kreis
 hero_title: Willkommen bei Dienstleistungen.Main-Tauber-Kreis
 hero_description: Unsere Leistungen richten sich auf Montage von Fertigelemneten
   und Sanierungsarbeiten, werden für Privathaushalte, Gewerbebetriebe und
