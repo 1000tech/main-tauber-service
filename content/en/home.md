@@ -1,49 +1,45 @@
 ---
 type: home
-title: Main-Tauber Service
-hero_title: Welcome to Main-Tauber Service!
-hero_description: Our services range from clearances to garden care and are offered for private households, commercial enterprises and homeowner associations.
-hero_cta: Contact us for a non-binding consultation!
-services_title: Our Services
+title: Window supply and installation in Wertheim
+hero_title: Window supply and installation
+hero_description: From measuring the openings to fitting your new windows, we take care of the job. Already bought your windows? Ask us about installation only.
+hero_cta: Enquire about windows
+services_title: Other services on request
 services:
-  - icon: mdi:hammer-wrench
-    title: Housekeeping Service
-    description: Our housekeeping service takes care of all work around your property to ensure its long-term value retention. From garden care to minor repairs and comprehensive services, we take on all tasks.
-    path: /housekeeping-service
-  - icon: mdi:door
-    title: Windows and Doors
-    description: Our window and door installation service guarantees professional installation and replacement of your windows and doors. In addition to carrying out the installation work, we also offer a selection of high-quality windows and doors for purchase.
-    path: /windows-and-doors
-  - icon: mdi:hammer
-    title: Stripping Out
-    description: For renovation or demolition projects, we take over the professional stripping out of buildings. We remove non-load-bearing elements and optimally prepare the building structures for the next construction phase.
-    path: /stripping-out
-  - icon: mdi:trash-can
-    title: Clearance
-    description: Our clearance services are fast and thorough for apartments, houses, garages and commercial properties. Whether moving, household clearance or renovation - we create space and ensure order.
-    path: /clearance
-  - icon: mdi:wall
-    title: Drywall
-    description: We design walls and ceilings according to your needs to create optimal room comfort.
-    path: /drywall
-  - icon: mdi:toolbox
-    title: Repairs and Small Renovations
-    description: Small repairs and improvements are annoying but essential. We are there for you whenever you need us. A short phone call is enough.
-    path: /repairs-and-renovation
-  - icon: mdi:sofa
-    title: Furniture Assembly
-    description: Our team takes over the professional assembly of your furniture so you don't have to worry about anything. We assemble your furniture quickly and professionally.
-    path: /furniture-assembly
-  - icon: mdi:stove
-    title: Kitchen Installation
-    description: A new kitchen? We take over the assembly and connection of appliances for your new kitchen.
-    path: /kitchen-installation
-  - icon: mdi:clock-outline
-    title: Hourly Support for Your Project
-    description: Do you need hourly help for your project? We are flexible and support you as needed.
-    path: /hourly-support
-contact_title: Contact
-contact_description: Berliner Ring 16597877 Wertheim
-contact_phone: +49 (0) 17647899067
-contact_email: info@main-tauber-service.de
+- icon: mdi:window-closed-variant
+  title: Windows
+  description: How many windows are you replacing? Rough dimensions are enough for a first conversation. We discuss the design, take measurements on site and agree on delivery and fitting. We can also dispose of the old windows on request.
+  path: /windows-and-doors
+- icon: mdi:home-roof
+  title: Patio roofs
+  description: We supply and install a roof for your patio. If you already have a kit, we can check whether we can install it for you.
+  path: /terrassenueberdachung
+- icon: mdi:wardrobe-outline
+  title: Furniture assembly
+  description: We assemble and position your furniture, from a single wardrobe to a whole room. We can also discuss taking furniture apart and reassembling it after a move.
+  path: /furniture-assembly
+- icon: mdi:weather-windy
+  title: PRANA ventilation with heat recovery
+  description: We supply and install decentralised PRANA M23 ventilation units. Each unit brings in fresh outdoor air while extracting stale indoor air. The two air streams stay separate.
+  path: /prana
+- icon: mdi:door
+  title: Doors
+  description: We supply and install doors. For doors you already own, we check suitability before we agree to fit them. Tell us the type, quantity and whether old doors need removing.
+  path: /tueren
+- icon: mdi:texture-box
+  title: Flooring
+  description: Tell us the flooring type, area, existing subfloor and whether your material is on site.
+  path: /bodenverlegung
+- icon: mdi:hammer-wrench
+  title: Property maintenance
+  description: Describe the property, required tasks and frequency. We will check which tasks we can take on.
+  path: /housekeeping-service
+- icon: mdi:tools
+  title: Other work
+  description: Planning a kitchen installation or a small repair? Send us a short description and your preferred dates.
+  path: /weitere-leistungen
+contact_title: What are you planning?
+contact_description: Describe your project. We’ll discuss the next steps with you by phone or email.
+contact_phone: 0176 4789 9067
+contact_email: d.mtk@gmx.de
 ---

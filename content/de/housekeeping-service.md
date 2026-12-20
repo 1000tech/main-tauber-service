@@ -1,17 +1,7 @@
 ---
 type: page
 title: Hausmeisterservice
-hero_subtitle: Zuverlässige Betreuung rund um Ihre Immobilie
+hero_subtitle: Wertheim und Main-Tauber-Kreis
 ---
 
-Mit unserem zuverlässigen Hausmeisterservice bleibt Ihre Immobilie stets
-in bestem Zustand - für den langfristigen Werterhalt und gepflegten 
-Eindruck.
-
-
-## Leistungen im Überblick
-
-* Kontrolle von technischen Anlagen (sichtprüfung)
-* Kleinreparaturen und Instandhaltung
-
-> Benötigen Sie ein individuelles Angebot? [Kontaktieren Sie uns](/contact).
+Beschreiben Sie das Objekt, die anstehenden Aufgaben und den gewünschten Turnus. Wir prüfen, welche Arbeiten wir übernehmen können.

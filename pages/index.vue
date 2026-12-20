@@ -1,112 +1,92 @@
 <script setup>
-const localePath = useLocalePath()
-const { locale } = useI18n()
-
-// Получаем контент главной страницы
-const { data: homeContent } = await useAsyncData(
-    `home-${locale.value}`,
-    () => queryContent(`/${locale.value}/home`).findOne(),
-    { watch: [locale] }
+import { servicePaths } from '~/composables/useMontage'
+const { text, locale, localePath, anfrage } = useMontage()
+const { data: home } = await useAsyncData(
+    () => 'montage-home-' + locale.value,
+    () => queryContent('/' + locale.value + '/home').findOne(),
 )
-
-useSeoMeta({ 
-    title: homeContent.value?.title || 'Main-Tauber Service' 
+const paths = servicePaths
+const item = key => home.value?.services?.find(s => s.path === '/' + paths[key])
+const phone = computed(() => home.value?.contact_phone || '0176 4789 9067')
+const phoneUrl = computed(() => 'tel:' + phone.value.replace(/[^+0-9]/g, '').replace(/^0/, '+49'))
+const email = computed(() => home.value?.contact_email || 'd.mtk@gmx.de')
+useSeoMeta({
+    title: () => home.value?.title, description: () => text.value.meta,
+    ogTitle: () => home.value?.title, ogDescription: () => text.value.meta,
+    ogImage: 'https://dmtk.gmbh/montage/fenster.webp',
 })
 </script>
-
 <template>
-    <section id="welcome">
-        <h1>{{ homeContent?.hero_title || 'Willkommen bei Main-Tauber Service!' }}</h1>
-        <p>{{ homeContent?.hero_description || 'Unsere Leistungen reichen von Entrümpelungen bis zur Gartenpflege und werden für Privathaushalte, Gewerbebetriebe und Wohnungseigentümergemeinschaften angeboten.' }}</p>
-        <p>{{ homeContent?.hero_cta || 'Kontaktieren Sie uns für eine unverbindliche Beratung!' }}</p>
-    </section>
-    <section id="services">
-        <h2>{{ homeContent?.services_title || 'Unsere Leistungen' }}</h2>
-        <div class="services-grid">
-            <div v-for="service in homeContent?.services || []" :key="service.path" class="service">
-                <Icon v-if="service.icon" :name="service.icon" size="40" class="service-icon" aria-hidden="true" />
-                <h3><NuxtLink :to="localePath(service.path)">{{ service.title }}</NuxtLink></h3>
-                <p>{{ service.description }}</p>
-            </div>
+  <div>
+    <section id="fenster" class="hero">
+      <figure><img src="/montage/fenster.webp" fetchpriority="high" :alt="text.heroAlt"><figcaption>{{ text.aiphoto }}</figcaption></figure>
+      <div class="dmtk-wrap content">
+        <p class="location"><svg class="ic ic-place" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Wertheim &amp; Main-Tauber-Kreis</p>
+        <h1 style="max-width: 10em">{{ home?.hero_title }}</h1>
+        <p class="intro">{{ home?.hero_description }}</p>
+        <div class="action">
+          <NuxtLink class="btn primary" :to="anfrage('fenster')"><svg class="ic ic-doc" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H4v18h15v-8M8 16l1-4L19 2l3 3-10 10-4 1Z"/></svg>{{ home?.hero_cta }}</NuxtLink>
+          <NuxtLink class="btn ghost" :to="localePath('/windows-and-doors')">{{ text.moreWindow }}</NuxtLink>
         </div>
+      </div>
     </section>
-    <section id="contact">
-        <h2>{{ homeContent?.contact_title || 'Kontakt' }}</h2>
-        <div class="contact-details">
-            <p>{{ homeContent?.contact_description || 'Berliner Ring 16597877 Wertheim' }}</p>
-            <p>{{ homeContent?.contact_phone || '+49 (0) 17647899067' }}</p>
-            <p>{{ homeContent?.contact_email || 'info@main-tauber-service.de' }}</p>
+    <div id="ablauf" class="steps"><div class="dmtk-wrap">
+      <div><svg class="ic ic-ruler" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.8 16.8 2 22 7.2 7.2 22zM14 5l2 2M11.5 7.6l1.4 1.5M9 10l2 2M6.5 12.6 8 14M4.2 15 6 17"/></svg><div><strong>{{ text.ruler }}</strong><span>{{ text.ruler2 }}</span></div></div>
+      <div><svg class="ic ic-van" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h12v12H9m-6 0H2m12-9h4l4 5v4h-1m-5 0h-2m4-8v4h4"/><circle cx="6" cy="17.5" r="2.4"/><circle cx="18.5" cy="17.5" r="2.4"/></svg><div><strong>{{ text.van }}</strong><span>{{ text.van2 }}</span></div></div>
+      <div><svg class="ic ic-window" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" height="17" width="18" rx=".8"/><path d="M1 21h22M12 3v17M9.6 10v3m5-3v3M5.5 8l2.3-2.3M16.5 17l2-2"/></svg><div><strong>{{ text.window }}</strong><span>{{ text.window2 }}</span></div></div>
+      <div><svg class="ic ic-trash" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M9 6V3h6v3m-5 4v7m4-7v7"/></svg><div><strong>{{ text.trash }}</strong><span>{{ text.trash2 }}</span></div></div>
+    </div></div>
+    <section v-for="key in ['terrasse','moebel','prana']" :id="key" :key="key" :class="key === 'prana' ? 'air' : 'feature'">
+      <div class="dmtk-wrap duo">
+        <figure v-if="key !== 'prana'">
+          <img :src="'/montage/' + key + '.webp'" :alt="text[key+'Alt']" loading="lazy">
+          <figcaption>{{ text.aiphoto }}</figcaption>
+        </figure>
+        <div v-else class="produktbilder">
+          <div class="prana-paar">
+            <img src="/montage/prana-raum.png" :alt="text.pranaRaum" width="1187" height="852" loading="lazy">
+            <img src="/montage/prana-m23.png" :alt="text.pranaModelle" width="1624" height="630" loading="lazy">
+          </div>
+          <small>{{ text.pranaQuelle }}</small>
         </div>
+        <div class="desc"><p class="label">{{ text[key+'Tag'] }}</p>
+          <h2>{{ item(key)?.title || text[key+'Title'] }}</h2>
+          <p>{{ item(key)?.description || text[key+'Intro'] }}</p><p v-if="key==='prana'">{{ text.pranaAusstattung }}</p>
+          <p>{{ text[key+'Ask'] }}</p>
+          <div class="action">
+            <NuxtLink :class="key==='prana' ? 'btn light' : 'btn soft'" :to="anfrage(key)">{{ text[key+'Button'] }}</NuxtLink>
+            <NuxtLink class="detail" :to="localePath('/'+paths[key])">{{ text.details[key] }}</NuxtLink>
+          </div>
+          <div v-if="key==='prana'" class="prana-dateien">
+            <a href="/montage/prana-dmtk.pdf" type="application/pdf" hreflang="de" target="_blank" rel="noopener">{{ text.pranaBlatt }}</a>
+            <a href="/montage/prana-m23-original.pdf" type="application/pdf" hreflang="de" target="_blank" rel="noopener">{{ text.pranaFlyer }}</a>
+          </div>
+        </div>
+      </div>
     </section>
+    <div class="dmtk-wrap lists">
+      <section id="weitere">
+        <h2>{{ home?.services_title }}</h2>
+        <details v-for="key in ['tueren','boden','haus','extra']" :id="key" :key="key">
+          <summary>{{ item(key)?.title || text[key] }}</summary>
+          <div><p>{{ item(key)?.description || text[key+'Text'] }}</p>
+            <NuxtLink class="btn inline" :to="anfrage(key)">{{ text.individual }}</NuxtLink>
+            <NuxtLink class="btn inline" :to="localePath('/'+paths[key])">{{ text.details[key] }}</NuxtLink>
+          </div>
+        </details>
+      </section>
+      <section id="fragen"><h2>{{ text.faq }}</h2>
+        <details v-for="n in 3" :key="n"><summary>{{ text['q'+n] }}</summary><div><p>{{ text['a'+n] }}</p></div></details>
+      </section>
+    </div>
+    <section id="kontakt"><div class="dmtk-wrap contact">
+      <div><p class="label">{{ text.kontakt }}</p><h2>{{ home?.contact_title }}</h2>
+        <p>{{ home?.contact_description }}</p>
+        <div class="person"><strong>Anatoli Meiser</strong><span>D.M-T-K · Wertheim</span></div>
+        <a class="phone" :href="phoneUrl"><svg class="ic ic-phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.2 10 8a1.4 1.4 0 0 1-.2 1.6l-1.6 1.7a15 15 0 0 0 4.7 4.6l1.6-1.6a1.4 1.4 0 0 1 1.6-.3l4.6 2.4a1.5 1.5 0 0 1 .8 1.5l-.4 2.6c-.1.9-.9 1.4-1.8 1.4C10.8 21.3 2.8 13.3 2.1 4.8 2 4 2.7 3.2 3.5 3l2.5-.5c.6-.1 1.1.1 1.5.7Z"/></svg>{{ phone }}</a>
+        <a class="email" :href="'mailto:'+email"><svg class="ic ic-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3.3 6 8.7 7 8.7-7"/></svg>{{ email }}</a>
+      </div>
+      <ProjektAnfrage />
+    </div></section>
+  </div>
 </template>
-
-<style scoped lang="stylus">
-#welcome
-    text-align center
-    padding 2rem 0
-    border-bottom 1px solid #e2e8f0
-    h1
-        font-size 2rem
-        font-weight 700
-        color $primary
-        margin-bottom 1.5rem
-        letter-spacing -0.025em
-        @media (min-width $screen-md)
-            font-size 2.5rem
-
-#welcome p
-    font-size 1.125rem
-    color #4a5568
-    max-width 600px
-    margin 0 auto 1rem
-    line-height 1.8
-    @media (min-width $screen-md)
-        font-size 1.25rem
-
-#services > h2
-    text-align center
-
-.services-grid
-    display grid
-    grid-template-columns 1fr
-    gap 1rem
-    @media (min-width $screen-md)
-        grid-template-columns repeat(2, 1fr)
-    @media (min-width $screen-lg)
-        grid-template-columns repeat(3, 1fr)
-
-.service
-    background white
-    padding 1rem
-    border-radius 8px
-    box-shadow 0 2px 5px rgba(0,0,0,0.1)
-    transition: transform 0.3s
-    &:hover
-        transform translateY(-5px)
-    h3
-        text-align center
-        color $primary
-        margin-bottom 0.5rem
-        font-size 1.2rem
-        font-weight 600
-
-.service-icon
-    display block
-    margin 0 auto 0.5rem
-    color $primary
-    width 40px
-    height 40px
-
-#contact
-    background $white
-    padding 3rem 1.5rem
-    border-radius 12px
-    text-align center
-    border 1px solid #e2e8f0
-
-.contact-details p
-    margin 0.75rem 0
-    font-size 1rem
-    color #374151
-    font-weight 500
-</style>

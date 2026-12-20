@@ -1,204 +1,53 @@
 <script setup>
-import svg from '~/assets/images/logo.svg?url'
-import logo from '~/assets/images/logo.svg?url'
-
-const isOpen = ref(false)
-const toggle = () => { isOpen.value = !isOpen.value }
-const closeMenu = () => { isOpen.value = false }
+const { text, locale, localePath } = useMontage()
+const { data: menu } = await useMenu()
+const { data: site } = await useSiteTexts()
+const switchLocalePath = useSwitchLocalePath()
 const route = useRoute()
-const localePath = useLocalePath()
-const { data: siteTexts } = useSiteTexts()
-
-watch(() => route.fullPath, () => {
-    isOpen.value = false
-})
-
-useHead({
-    link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.ico' },
-        { rel: 'icon', type: 'image/svg+xml', href: svg },
-    ],
-})
+const open = ref(false)
+const language = ref(null)
+function closeMenus() {
+    open.value = false
+    if (language.value) language.value.open = false
+}
+watch(() => route.fullPath, closeMenus)
+const translated = code => {
+    const path = switchLocalePath(code) || localePath('/', code)
+    if (!route.path.endsWith('/contact') || !route.query.leistung) return path
+    return path.split('?')[0] + '?leistung=' + encodeURIComponent(route.query.leistung)
+}
+useHead({ htmlAttrs: { lang: locale }, link: [{ rel: 'icon', href: '/montage/favicon.png' }] })
 </script>
-
 <template>
-    <div class="app-container">
-        <header>
-            <button
-                id="burger"
-                class="burger"
-                :class="{ open: isOpen }"
-                type="button"
-                aria-label="Menu"
-                @click="toggle"
-            >
-                <span class="burger-line" />
-                <span class="burger-line" />
-                <span class="burger-line" />
-            </button>
-            <NuxtLink :to="localePath('/')" class="logo-link">
-                <img :src="logo" alt="Dienstleistungen.Main-Tauber-Kreis Logo" width="60" height="60">
-                <span class="ml-4 text-[1.3rem] font-semibold">Dienstleistungen.Main-Tauber-Kreis</span>
+    <div @keydown.esc="closeMenus">
+        <a class="skip" href="#inhalt">{{ text.skip }}</a>
+        <header><div class="dmtk-wrap bar">
+            <NuxtLink class="brand" :aria-label="'D.M-T-K UG · ' + text.navHome" :to="localePath('/')" @click="closeMenus">
+                <img class="original-logo" src="/montage/logo.png" width="120" height="120" alt="D.M-T-K UG – Fachgerecht, zuverlässig, fair">
             </NuxtLink>
-        </header>
-        <nav id="sidebar" class="sidebar" :class="{ open: isOpen }">
-            <Menu @navigate="closeMenu" />
-        </nav>
-        <main class="main-content">
-            <NuxtPage />
-        </main>
-        <footer class="footer">
-            <div class="footer-content">
-                <p>© 2025 Main-Tauber-Service. Alle Rechte vorbehalten.</p>
-                <div class="footer-links">
-                    <NuxtLink :to="localePath('/impressum')" class="footer-link">
-                        {{ siteTexts?.footer_impressum || 'Impressum' }}
-                    </NuxtLink>
-                    <NuxtLink :to="localePath('/contact')" class="footer-link">
-                        {{ siteTexts?.footer_contact || 'Kontakt' }}
-                    </NuxtLink>
-                </div>
+            <nav id="nav" :class="{ show: open }" :aria-label="text.nav">
+                <NuxtLink v-for="it in menu?.items" :key="it.path" :to="localePath(it.path)" @click="closeMenus">
+                    {{ it.label }}
+                </NuxtLink>
+            </nav>
+            <div class="tools">
+                <details ref="language" class="lang" @toggle="language?.open && (open = false)">
+                    <summary :aria-label="text.sprache"><svg class="ic ic-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>{{ locale.toUpperCase() }}</summary>
+                    <div><NuxtLink v-for="(label, code) in {de:'Deutsch',en:'English',ru:'Русский'}"
+                        :key="code" :to="translated(code)" :lang="code" @click="closeMenus">{{ label }}</NuxtLink></div>
+                </details>
+                <a class="phone desktop" href="tel:+4917647899067" aria-label="0176 4789 9067"><svg class="ic ic-phone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.2 10 8a1.4 1.4 0 0 1-.2 1.6l-1.6 1.7a15 15 0 0 0 4.7 4.6l1.6-1.6a1.4 1.4 0 0 1 1.6-.3l4.6 2.4a1.5 1.5 0 0 1 .8 1.5l-.4 2.6c-.1.9-.9 1.4-1.8 1.4C10.8 21.3 2.8 13.3 2.1 4.8 2 4 2.7 3.2 3.5 3l2.5-.5c.6-.1 1.1.1 1.5.7Z"/></svg><span>0176 4789 9067</span></a>
+                <button id="menu" :aria-label="text.nav" aria-controls="nav" :aria-expanded="open"
+                    @click="open = !open; language.open = false"><svg class="ic ic-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic ic-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
             </div>
-        </footer>
+        </div></header>
+        <main id="inhalt" @click="closeMenus"><NuxtPage /></main>
+        <footer><div class="dmtk-wrap">
+            <NuxtLink :to="localePath('/')" class="brand" :aria-label="'D.M-T-K UG · ' + text.navHome"><img class="original-logo" src="/montage/logo.png" width="120" height="120" alt="D.M-T-K UG – Fachgerecht, zuverlässig, fair"></NuxtLink>
+            <p>Anatoli Meiser · Wertheim</p>
+            <NuxtLink :to="localePath('/contact')">{{ text.kontakt }}</NuxtLink>
+            <NuxtLink :to="localePath('/impressum')">{{ site?.footer_impressum }}</NuxtLink>
+            <NuxtLink :to="localePath('/datenschutz')">{{ text.legalLabel }}</NuxtLink>
+        </div></footer>
     </div>
 </template>
-
-<style scoped lang="stylus">
-
-.app-container
-    min-height 100vh
-    display flex
-    flex-direction column
-
-header
-    position fixed
-    top 0
-    width 100%
-    background rgba(255, 255, 255, 0.25)
-    backdrop-filter blur(10px)
-    border-bottom 1px solid #e2e8f0
-    color #000
-    padding 1rem
-    display flex
-    align-items center
-    z-index 1000
-
-
-.logo-link
-    display flex
-    align-items center
-    text-decoration none
-    color inherit
-    margin-left 1rem
-    
-    @media (min-width $screen-md)
-        margin 0
-    
-    &:hover
-        opacity 0.8
-        transition opacity 0.2s ease
-
-.burger
-    background none
-    border none
-    color #000
-    width 2rem
-    height 2rem
-    display inline-flex
-    flex-direction column
-    justify-content center
-    gap .28rem
-    cursor pointer
-    padding 0
-
-    .burger-line
-        display block
-        width 1.4rem
-        height 2px
-        background #000
-        transition transform .25s ease, opacity .2s ease
-
-    &.open
-        .burger-line:nth-child(1)
-            transform translateY(6px) rotate(45deg)
-        .burger-line:nth-child(2)
-            opacity 0
-        .burger-line:nth-child(3)
-            transform translateY(-6px) rotate(-45deg)
-    
-    @media (min-width $screen-md)
-        display none
-
-.sidebar
-    position fixed
-    left 0
-    top 93px
-    width 250px
-    height calc(100% - 93px)
-    background $primary
-    transform translateX(-100%)
-    transition transform 0.3s ease
-    z-index 999
-    display flex
-    flex-direction column
-    
-    @media (min-width $screen-md)
-        transform translateX(0)
-    
-    &.open
-        transform translateX(0)
-
-.main-content
-    flex 1
-    margin-top 70px
-    padding 1rem
-    
-    @media (min-width $screen-md)
-        margin-left 250px
-        padding 2rem
-
-.footer
-    background $white
-    color $primary
-    padding 1.5rem
-    border-top 1px solid #e2e8f0
-    margin-top auto
-    
-    @media (min-width $screen-md)
-        margin-left 250px
-
-.footer-content
-    display flex
-    justify-content space-between
-    align-items center
-    flex-wrap wrap
-    gap 1rem
-    
-    p
-        margin 0
-        font-size 0.875rem
-        font-weight 500
-    
-    @media (max-width 768px)
-        flex-direction column
-        text-align center
-        gap 0.5rem
-
-.footer-links
-    display flex
-    gap 1.5rem
-    
-    @media (max-width 768px)
-        margin-top 0.5rem
-    
-.footer-link
-    color $primary
-    text-decoration none
-    font-size 0.875rem
-    font-weight 500
-    transition color 0.2s ease
-    
-    &:hover
-        color #2c7bc4
-        text-decoration underline
-</style>

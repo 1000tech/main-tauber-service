@@ -1,49 +1,30 @@
-<script setup lang="ts">
-import { computed, useSeoMeta } from '#imports'
+<script setup>
+const { text, keyOf, anfrage, localePath } = useMontage()
 const { page, slug } = await usePageContent()
-
-const seoTitle = computed(() => `${page.value?.title ?? slug.value}`)
+const legal = computed(() => ['impressum','datenschutz'].includes(slug.value))
+const seoTitle = computed(() => page.value?.title ?? slug.value)
 const seoDescription = computed(() => String(page.value?.hero_subtitle ?? ''))
-useSeoMeta({
-    title: seoTitle,
-    ogTitle: seoTitle,
-    description: seoDescription,
-    ogDescription: seoDescription,
-})
+useSeoMeta({title:seoTitle, ogTitle:seoTitle, description:seoDescription, ogDescription:seoDescription})
 </script>
-
 <template>
-    <template v-if="page">
-        <section class="prose-content px-4">
-            <h1 class="mb-2">{{ page.title || slug }}</h1>
-            <p v-if="page.hero_subtitle" class="mb-6 text-[#345] opacity-90">{{ page.hero_subtitle }}</p>
-            <ContentRenderer :value="page" />
-        </section>
-    </template>
-    <template v-else>
-        <Error404 />
-    </template>
+    <section v-if="page" class="dmtk-wrap" :class="legal ? 'legal' : 'service-detail'">
+        <NuxtLink :to="localePath('/')">{{ text.navHome }}</NuxtLink>
+        <h1>{{ page.title || slug }}</h1>
+        <p v-if="page.hero_subtitle"><strong>{{ page.hero_subtitle }}</strong></p>
+        <div v-if="slug==='prana'" class="produktbilder">
+          <div class="prana-paar">
+            <img src="/montage/prana-raum.png" :alt="text.pranaRaum" width="1187" height="852" loading="lazy">
+            <img src="/montage/prana-m23.png" :alt="text.pranaModelle" width="1624" height="630" loading="lazy">
+          </div>
+          <small>{{ text.pranaQuelle }}</small>
+        </div>
+        <ContentRenderer :value="page" />
+        <div v-if="slug==='prana'" class="prana-dateien">
+            <a href="/montage/prana-dmtk.pdf" type="application/pdf" hreflang="de" target="_blank" rel="noopener">{{ text.pranaBlatt }}</a>
+            <a href="/montage/prana-m23-original.pdf" type="application/pdf" hreflang="de" target="_blank" rel="noopener">{{ text.pranaFlyer }}</a>
+          </div>
+        <NuxtLink v-if="!legal" class="btn primary" :to="anfrage(keyOf(slug))">{{ text.individual }}</NuxtLink>
+        <NuxtLink v-if="slug === 'windows-and-doors'" class="below" :to="localePath('/tueren')">{{ text.tueren }}</NuxtLink>
+    </section>
+    <Error404 v-else />
 </template>
-
-<style scoped lang="stylus">
-.prose-content
-    max-width: 900px
-    margin: 0 auto
-    line-height: 1.8
-    color: #333
-
-    h2, h3
-        color: #2c7bc4
-        margin-top: 1.5rem
-        margin-bottom: .75rem
-        font-weight: 700
-
-    h2
-        font-size: 1.7rem
-
-    h3
-        font-size: 1.4rem
-
-    p
-        margin: 0 0 1rem
-</style>

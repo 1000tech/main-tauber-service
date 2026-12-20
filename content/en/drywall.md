@@ -1,13 +1,7 @@
 ---
 type: page
 title: Drywall
-hero_subtitle: Flexible room layouts and ceiling solutions
+hero_subtitle: Other services on request
 ---
 
-We design walls and ceilings to fit your needs and improve comfort.
-
-## Services
-
-- Partition walls and ceilings
-- Soundproofing and insulation
-- Prep for painting and finishing
+Tell us the approximate wall or ceiling dimensions and desired finish. We’ll review what we can offer.

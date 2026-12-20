@@ -1,71 +1,45 @@
 ---
 type: home
-title: Dienstleistungen.Main-Tauber-Kreis
-hero_title: Willkommen bei Dienstleistungen.Main-Tauber-Kreis
-hero_description: Unsere Leistungen richten sich auf Montage von Fertigelemneten
-  und Sanierungsarbeiten, werden für Privathaushalte, Gewerbebetriebe und
-  Wohnungseigentümergemeinschaften angeboten.
-hero_cta: Kontaktieren Sie uns für eine unverbindliche Beratung!
-services_title: Unsere Leistungen
+title: Fenster mit Lieferung und Montage in Wertheim
+hero_title: Fenster mit Lieferung und Montage
+hero_description: Vom ersten Aufmaß bis zum fertigen Einbau kümmern wir uns um Ihre neuen Fenster. Sie haben bereits Fenster gekauft? Auch die Montage können Sie separat anfragen.
+hero_cta: Fenster anfragen
+services_title: Weitere Leistungen auf Anfrage
 services:
-  - icon: mdi:hammer-wrench
-    title: Hausmeisterservice
-    description: Mit unserem zuverlässigen Hausmeisterservice bleibt Ihre Immobilie
-      stets in bestem Zustand - für den langfristigen Werterhalt und gepflegten
-      Eindruck.
-    path: /housekeeping-service
-  - icon: mdi:door
-    title: Fenster und Türen
-    description: Unser Fenster- und Türenmontage-Service gewährleistet den
-      fachgerechten Einbau, Austausch und Wartung von Fenstern und Türen gemäß
-      den geltenden Normen und Herstellervorgaben. Neben der Ausfühtung der
-      Montagearbeiten bieten wir Ihnen eine Auswahl von Fenster- und Türen
-      führender Hersteller an.
-    path: /windows-and-doors
-  - icon: mdi:hammer
-    title: Entkernung
-    description: Für Sanierungs- oder Rückbauprojekte übernehmen wir die
-      professionelle Entkernung von Gebäuden. Daber entfernen wir nicht tragende
-      Bauteile, Installationen und Innenausbauten präzise und kontrolliert, um
-      die Gebäudestruktur optimal auf die folgenden Bau- oder
-      Modernisierungsmaßnahmen vorzubereiten.
-    path: /stripping-out
-  - icon: mdi:trash-can
-    title: .
-    description: .
-    path: /clearance
-  - icon: mdi:wall
-    title: Trockenbau
-    description: Wir gestalten Wände und Decken nach Ihren Bedürfnissen, um
-      optimalen Raumkomfort zu schaffen.
-    path: /drywall
-  - icon: mdi:toolbox
-    title: Renovierung und kleine Reparaturen
-    description: Kleiner Reparaturen und Ausbesserungsarbeiten sind oft
-      unvermeidlich, aber entscheidend für den Erhalt Ihrer Immobilie. Wir
-      unterstützen Sie zuverlässig und flexilbel bei Ihren Anliegen fachgerecht
-      und zuverlässig.
-    path: /repairs-and-renovation
-  - icon: mdi:sofa
-    title: Möbelmontage
-    description: Unser Team übernimmt die fachgerechte Montage Ihrer Möbel -
-      präzise, zuverlässig und termingeträu. Wir sorgen für den schnellen und
-      professionellen Aufbau, damit Sie sich ganz auf das Wesentliche
-      konzentrieren können. Im Zusammenarbeit mit der FA. Interiors MND
-      realisieren wir auch umfangreiche Projekte effizient und höchster
-      Qualität.
-    path: /furniture-assembly
-  - icon: mdi:stove
-    title: Küchenmontage
-    description: Eine neue Küche? Wir übernehmen die fachgerechte Montage - schnell,
-      zuverlässig und termingerecht, damit Ihre Küche an Ihrem Platz steht.
-    path: /kitchen-installation
-  - icon: mdi:clock-outline
-    title: .
-    description: .
-    path: /hourly-support
-contact_title: Kontakt
-contact_description: Godmanchesterring 7A, 97877 Wertheim
-contact_phone: +49 (0) 17647899067
+- icon: mdi:window-closed-variant
+  title: Fenster
+  description: Wie viele Fenster sollen ersetzt werden? Für ein erstes Gespräch genügen ungefähre Maße. Wir besprechen die passende Ausführung, nehmen vor Ort Maß und stimmen Lieferung und Einbau ab. Auf Wunsch kümmern wir uns auch um die Entsorgung der alten Elemente.
+  path: /windows-and-doors
+- icon: mdi:home-roof
+  title: Terrassenüberdachungen
+  description: Wir liefern und montieren das passende Dach für Ihre Terrasse. Haben Sie bereits einen Bausatz, prüfen wir, ob wir den Aufbau übernehmen können.
+  path: /terrassenueberdachung
+- icon: mdi:wardrobe-outline
+  title: Möbelaufbau
+  description: Vom einzelnen Kleiderschrank bis zur kompletten Zimmereinrichtung bauen wir Ihre Möbel auf und stellen sie an den gewünschten Platz. Auch den Ab- und Wiederaufbau nach einem Umzug können Sie anfragen.
+  path: /furniture-assembly
+- icon: mdi:weather-windy
+  title: PRANA-Lüftung mit Wärme­rück­gewinnung
+  description: Wir liefern und montieren dezentrale Lüftungsgeräte der PRANA-Wohnraumserie M23. Das Gerät führt frische Außenluft zu und leitet verbrauchte Raumluft gleichzeitig nach draußen. Die Luftströme bleiben getrennt.
+  path: /prana
+- icon: mdi:door
+  title: Türen
+  description: Wir liefern und montieren Türen. Bereits gekaufte Türen prüfen wir vor der Zusage. Nennen Sie uns bitte die Türart, die Anzahl und ob alte Türen ausgebaut werden sollen.
+  path: /tueren
+- icon: mdi:texture-box
+  title: Bodenverlegung
+  description: Welcher Boden ist geplant und wie groß ist die Fläche? Beschreiben Sie kurz den vorhandenen Untergrund und ob das Material schon vor Ort ist.
+  path: /bodenverlegung
+- icon: mdi:hammer-wrench
+  title: Hausmeisterservice
+  description: Beschreiben Sie das Objekt, die anstehenden Aufgaben und den gewünschten Turnus. Wir prüfen, welche Arbeiten wir übernehmen können.
+  path: /housekeeping-service
+- icon: mdi:tools
+  title: Sonstige Arbeiten
+  description: Sie planen zum Beispiel einen Küchenaufbau oder eine kleine Reparatur? Fragen Sie uns mit einer kurzen Beschreibung und dem gewünschten Zeitraum.
+  path: /weitere-leistungen
+contact_title: Was planen Sie?
+contact_description: Beschreiben Sie Ihr Vorhaben. Wir klären die nächsten Schritte mit Ihnen telefonisch oder per E-Mail.
+contact_phone: 0176 4789 9067
 contact_email: d.mtk@gmx.de
 ---

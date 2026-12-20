@@ -1,12 +1,7 @@
 ---
 type: page
 title: Küchenmontage
-hero_subtitle: Aufbau und Anschluss Ihrer neuen Küche
+hero_subtitle: Weitere Leistungen auf Anfrage
 ---
 
-Eine neue Küche? Wir übernehmen die fachgerechte Montage - schnell, zuverlässig und termingerecht, damit Ihre Küche an Ihrem Platz steht.
-
-## Inklusive nach Absprache
-
-* Ausrichten und Befestigen der Küchenmöbel
-* Einbau von Arbeitsplatten
+Für die Montage Ihrer Küchenmöbel helfen uns der Küchenplan und Angaben zum Liefertermin. Den Umfang der Montage und die Zuständigkeit für Anschlüsse klären wir vorab.

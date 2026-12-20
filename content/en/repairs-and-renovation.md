@@ -1,13 +1,7 @@
 ---
 type: page
-title: Repairs and Small Renovations
-hero_subtitle: When it needs to be done quickly and neatly
+title: Renovation and minor repairs
+hero_subtitle: Other services on request
 ---
 
-Minor repairs and touch-ups are essential. We’re there when you need us — a quick call is enough.
-
-## Examples
-
-- Replacing fittings and hardware
-- Minor furniture and component repairs
-- Renewing silicone joints, fixing anchors, and more
+Describe the room and what needs to be repaired or replaced. We’ll confirm which tasks we can take on.

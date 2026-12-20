@@ -1,14 +1,7 @@
 ---
 type: page
-title: Stripping Out
-hero_subtitle: Professional prep for renovation and demolition
+title: Interior strip-out
+hero_subtitle: Other services on request
 ---
 
-We carry out professional stripping-out works for renovation or demolition projects, removing non-load-bearing elements and preparing structures for the next phase.
-
-## Includes
-
-- Removal of non-load-bearing walls and finishes
-- Dismantling of installations
-- Low-dust methods where possible
-- Disposal according to regulations
+Please describe the rooms and non-structural elements to be removed. We review the scope before confirming.

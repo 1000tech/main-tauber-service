@@ -116,8 +116,8 @@ export default defineNuxtConfig({
     //     storageKey: 'nuxt-color-mode',
     // },
     site: {
-        url: 'https://main-tauber-service.de',
-        name: 'Dienstleistungen.Main-Tauber-Kreis',
+        url: 'https://dmtk.gmbh',
+        name: 'D.M-T-K',
     },
     schemaOrg: {
         identity: 'Organization',
@@ -125,11 +125,11 @@ export default defineNuxtConfig({
     seo: {
         meta: {
             themeColor: [
-                { content: '#2c7bc4', media: '' },
+                { content: '#0c243e', media: '' },
             ],
         },
     },
-    css: ['../assets/styles/layout.styl'],
+    css: ['~/assets/styles/montage.css'],
     vite: {
         server: {
             watch: {
@@ -169,6 +169,7 @@ export default defineNuxtConfig({
         },
         // Enable markdown parsing
         markdown: {
+            anchorLinks: false,
             toc: {
                 depth: 3,
                 searchDepth: 3,

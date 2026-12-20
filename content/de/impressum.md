@@ -1,27 +1,24 @@
 ---
 type: page
 title: Impressum
-hero_subtitle: Rechtliche Informationen und Haftungsausschluss
+hero_subtitle: Prüfentwurf. Vor einer Veröffentlichung die Angaben mit dem aktuellen Registerauszug abgleichen.
 ---
-## IMPRESSUM
 
-**Inhaltlich Verantwortlicher gemäß § 6 MDStV**\
-Anatoli Meiser
+## Anbieter
 
-**Steuernummer**\
-80088/28680
+D.M-T-K UG (haftungsbeschränkt)\
+Godmanchesterring 7A\
+97877 Wertheim
 
-**Registergericht**\
-Landesgericht Mannheim
+Ansprechpartner für Anfragen ist Anatoli Meiser.\
+[0176 4789 9067](tel:+4917647899067)\
+[d.mtk@gmx.de](mailto:d.mtk@gmx.de)
 
-## Allgemeine Geschäftsbedingungen (AGB)
+**Noch zu bestätigen** sind die genaue Firmierung, die Anschrift, die Vertretungsberechtigung, das Registergericht, die Handelsregisternummer und gegebenenfalls weitere Pflichtangaben.
 
-**D.M-T-K UG(haftungsbeschränkt)**\
-Anatoli Meiser\
-Godmanchestrring 7A\
-97877 Wertheim\
-[+49 (0) 17647899067](tel:+4917647899067)\
-[info@main-tauber-service.de](mailto:info@main-tauber-service.de)
+## Bisherige AGB zur Prüfung
+
+Die nachfolgenden Klauseln sind der bestehende Arbeitsstand. Vor Verwendung insbesondere Leistungsumfang und § 8 prüfen lassen.
 
 ### §1 Geltungsbereich
 

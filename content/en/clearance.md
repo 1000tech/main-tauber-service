@@ -1,14 +1,7 @@
 ---
 type: page
 title: Clearance
-hero_subtitle: Fast, thorough, and reliable
+hero_subtitle: Other services on request
 ---
 
-Quick and thorough clearance services for apartments, houses, garages, and commercial properties. Whether moving, dissolving a household, or renovating — we create space and restore order.
-
-## Areas
-
-- Residential
-- Basements, attics, garages
-- Office and commercial spaces
-- Site cleanup on request
+For a clearance, tell us the number and size of rooms, floor and access. We will then agree which items to remove.

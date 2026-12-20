@@ -1,13 +1,7 @@
 ---
 type: page
-title: Kitchen Installation
-hero_subtitle: Assembly and connection of your new kitchen
+title: Kitchen fitting
+hero_subtitle: Other services on request
 ---
 
-A new kitchen? We take over the assembly and connection of appliances for your new kitchen.
-
-## Included by arrangement
-
-- Aligning and fixing kitchen furniture
-- Installation of worktops
-- Connection of appliances (subject to approval)
+Please share the kitchen plan and delivery date. We agree the work involved and responsibility for connections in advance.

@@ -1,14 +1,20 @@
 ---
-services_title: Services
+services_title: Service
 services_icon: heroicons-solid:squares-2x2
 items:
-  - { label: Housekeeping Service, path: housekeeping-service, icon: mdi:hammer-wrench }
-  - { label: Windows and Doors, path: windows-and-doors, icon: mdi:door }
-  - { label: Stripping Out, path: stripping-out, icon: mdi:hammer }
-  - { label: Clearance, path: clearance, icon: mdi:trash-can }
-  - { label: Drywall, path: drywall, icon: mdi:wall }
-  - { label: Repairs and Small Renovations, path: repairs-and-renovation, icon: mdi:toolbox }
-  - { label: Furniture Assembly, path: furniture-assembly, icon: mdi:sofa }
-  - { label: Kitchen Installation, path: kitchen-installation, icon: mdi:stove }
-  - { label: Hourly Support, path: hourly-support, icon: mdi:clock-outline }
+- label: Windows
+  path: windows-and-doors
+  icon: mdi:window-closed-variant
+- label: Patio roofs
+  path: terrassenueberdachung
+  icon: mdi:home-roof
+- label: Furniture
+  path: furniture-assembly
+  icon: mdi:wardrobe-outline
+- label: PRANA ventilation
+  path: prana
+  icon: mdi:weather-windy
+- label: Contact
+  path: contact
+  icon: mdi:email-outline
 ---
